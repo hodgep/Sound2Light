@@ -28,9 +28,8 @@
 #include <QScreen>
 #include <QSplashScreen>
 
-
-int main(int argc, char *argv[]) {
-    QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+int main(int argc, char *argv[])
+{
     QApplication app(argc, argv);
 	app.setWindowIcon(QIcon(":/images/icons/etcicon.ico"));
 
