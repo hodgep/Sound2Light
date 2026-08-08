@@ -26,11 +26,10 @@
 #include "MonoAudioBuffer.h"
 #include "BPMOscControler.h"
 
-#include "QCircularBuffer.h"
-#include <QtMath>
-#include <QVector>
-#include <QLinkedList>
 #include <QColor>
+#include <QVector>
+#include <QtMath>
+#include "QCircularBuffer.h"
 
 // Rate to calculate the BPM (significantly lower than the sampling period,
 // but still only quater the buffer length, so this should be fine)
@@ -101,7 +100,7 @@ protected:
     QVector<float>                      m_fftOutput; // buffer for FFT Data
     QVector<float>                      m_currentSpectrum; // the spectrum currently being calculated
     QVector<float>                      m_lastSpectrum; // the spectrum calculated in the last frame for calculating the spectral flux, which is a difference
-    QLinkedList<BeatString>             m_beatStrings; // the IOI Clusters identified from the intervalls
+    std::list<BeatString> m_beatStrings; // the IOI Clusters identified from the intervalls
     Qt3DCore::QCircularBuffer<float>    m_lastIntervals; // the last bpm values stored as their interval, to achieve smoothing
     float                               m_lastWinningInterval; // the last outputed bpm as an interval before doubling/halfing
     bool                                m_transmitBpm;  // true if the BPM should be transmitted via OSC
